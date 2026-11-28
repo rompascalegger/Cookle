@@ -23,6 +23,16 @@ Every ingredient has a face, a personality and a mood. So do the pots, pans and 
 - **Notebook:** discovered personalities, the ingredient collection, recipe star records and stats.
 - **🧩 Daily Cookle:** a shared daily puzzle where you guess the secret dish from its ingredients' personalities, then share an emoji grid.
 
+## Cheat sheet
+
+One-page printable cheat sheets (A4 landscape) in [English](docs/Cookle-Cheatsheet-EN.pdf) and [German](docs/Cookle-Cheatsheet-DE.pdf). The game links to both from the title screen and the "How to play" dialog.
+
+They're printed from `docs/cheatsheet.html?lang=en` / `?lang=de`, which reads the game's own data. To regenerate one, serve the repo and print with headless Chrome:
+
+```bash
+chrome --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=docs/Cookle-Cheatsheet-DE.pdf "http://localhost:8765/docs/cheatsheet.html?lang=de"
+```
+
 ## Run it
 
 It's a static site with no build step and no dependencies:

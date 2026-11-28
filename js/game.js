@@ -598,6 +598,7 @@ function titleHTML() {
       <button class="btn big alt" data-act="go" data-screen="daily">Daily Cookle 🧩</button>
     </div>
     <button class="btn ghost" data-act="help">How to play</button>
+    ${cheatsheetHTML()}
     <p class="muted small">${ING_LIST.length} moody ingredients · ${Object.keys(RECIPES).length} recipes · ${RESTAURANTS.length} restaurants · 0 timers</p>
   </section>`;
 }
@@ -897,7 +898,13 @@ function helpModal() {
       <li>🔔 Plate it and serve. Love ≥ 35 = ⭐, 60 = ⭐⭐, 80 = ⭐⭐⭐.</li>
     </ol>
     <p>Stars unlock restaurants and treatments. Coins buy ingredient packs and cozy decorations. Try the 🧩 <b>Daily Cookle</b> riddle too!</p>
+    ${cheatsheetHTML()}
     <button class="btn big" data-act="closeModal">Let's cook! 👩‍🍳</button></div>`);
+}
+function cheatsheetHTML() {
+  return `<div class="cheat-links"><span>📄 Cheat sheet (PDF)</span>
+    <a class="btn sm ghost" href="docs/Cookle-Cheatsheet-EN.pdf" target="_blank" rel="noopener">English</a>
+    <a class="btn sm ghost" href="docs/Cookle-Cheatsheet-DE.pdf" target="_blank" rel="noopener">Deutsch</a></div>`;
 }
 
 // ---------- Events ----------

@@ -57,6 +57,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.serve { background: #f4b740; box-shadow: 0 4px 0 #c98a1a; font-size: 1.15rem; padding: 12px 26px; color: var(--ink); }
 .row-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 14px 0; }
 .row-btns.tight { margin: 10px 0 0; gap: 8px; }
+a.btn { text-decoration: none; display: inline-block; }
+.cheat-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 12px 0; font-weight: 500; }
+.cheat-links .btn { font-family: var(--emoji), "Fredoka", sans-serif; }
 .x { border: none; background: none; font-size: 1rem; opacity: .6; }
 .x:hover { opacity: 1; }
 .icon-btn { border: none; background: var(--paper); border-radius: 50%; width: 34px; height: 34px; box-shadow: 0 2px 0 var(--line); font-family: var(--emoji); }

@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <title>Cookle Cheat Sheet</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- One source, two languages: open cheatsheet.html?lang=en or ?lang=de, then print to PDF (A4 landscape). -->
 <style>
   @page { size: A4 landscape; margin: 7mm; }
-  :root { --ink:#3b2618; --soft:#7a5a44; --tomato:#ef6a4c; --sage:#5f9a57; --paper:#fffaf1; --line:#ecd7b8; --emoji:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif; }
+  :root { --ink:#3b2618; --soft:#7a5a44; --tomato:#ef6a4c; --sage:#5f9a57; --paper:#fffaf1; --line:#ecd7b8; --emoji:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif; --fs: 7.35pt; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font-family: "Fredoka", "Segoe UI", sans-serif; color: var(--ink); background: #fdf0dc; font-size: 7.35pt; line-height: 1.24;
+  body { font-family: "Fredoka", "Segoe UI", sans-serif; color: var(--ink); background: #fdf0dc; font-size: var(--fs); line-height: 1.24;
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet { width: 283mm; height: 196mm; padding: 4mm 5mm; display: flex; flex-direction: column; gap: 2.5mm; overflow: hidden; }
   header { display: flex; align-items: center; gap: 4mm; }
-  header h1 { margin: 0; font-size: 22pt; color: var(--tomato); letter-spacing: .02em; }
+  header h1 { margin: 0; font-size: 22pt; color: var(--tomato); letter-spacing: .02em; white-space: nowrap; }
   header h1 span { color: var(--sage); }
   header p { margin: 0; color: var(--soft); font-size: 8.5pt; flex: 1; }
   header .stars { font-family: var(--emoji); font-size: 8.5pt; background: #fff; border-radius: 99px; padding: 1.5mm 3mm; border: 1px solid var(--line); white-space: nowrap; }
@@ -21,15 +22,14 @@
   .col { display: flex; flex-direction: column; gap: 2.5mm; min-height: 0; }
   .box { background: var(--paper); border-radius: 3mm; padding: 2mm 2.6mm; border: 1px solid var(--line); }
   .box h2 { margin: 0 0 1.2mm; font-size: 9.5pt; color: var(--tomato); display: flex; align-items: center; gap: 1.5mm; }
-  .box h2 .e { font-family: var(--emoji); }
-  .e, td.e, .emo { font-family: var(--emoji); }
+  .e { font-family: var(--emoji); }
   table { width: 100%; border-collapse: collapse; }
   td, th { padding: .5mm 1mm; vertical-align: top; text-align: left; }
   th { font-weight: 600; color: var(--soft); font-size: 7pt; border-bottom: 1px solid var(--line); }
   tr:nth-child(even) td { background: #fbf1e2; }
   .num { text-align: right; font-weight: 600; white-space: nowrap; }
   .pos { color: var(--sage); } .neg { color: #c94b30; }
-  ol, ul { margin: 0; padding-left: 4mm; }
+  ol { margin: 0; padding-left: 4mm; }
   li { margin: .3mm 0; }
   .pface { width: 5.2mm; height: 5.2mm; border-radius: 50%; background: #ffd36e; display: inline-grid; place-items: center; vertical-align: middle; }
   .pface svg { width: 100%; height: 100%; }
@@ -38,141 +38,166 @@
   .tip { background: #fff7d6; border: 1px dashed #e9c96a; }
   .pairs { columns: 2; column-gap: 3mm; }
   .pairs div { break-inside: avoid; }
-  .soft { color: var(--soft); }
+  .soft { color: var(--soft); font-weight: 400; }
   b { font-weight: 600; }
 </style>
 </head>
 <body>
-<div class="sheet">
-  <header>
-    <h1>Cookle <span>Cheat Sheet</span></h1>
-    <p>Everything has feelings. <b>Love decides deliciousness.</b> No timers, ever.</p>
-    <div class="stars">❤️ Love ≥35 = ⭐ &nbsp;·&nbsp; ≥60 = ⭐⭐ &nbsp;·&nbsp; ≥80 = ⭐⭐⭐</div>
-  </header>
-
-  <div class="cols">
-    <div class="col">
-      <div class="box">
-        <h2><span class="e">👩‍🍳</span> The loop</h2>
-        <ol>
-          <li>Read the <b>order card</b> + the guest's ✨ wish.</li>
-          <li>Buy ingredients from the <b>pantry</b> (coins). Unused whole items refund.</li>
-          <li><b>Wash</b> anything muddy (dirty food is capped at mood 5).</li>
-          <li><b>Chop</b> 🔪 and <b>cook</b> as the card says, using each food's favourite method when you can.</li>
-          <li><b>Treat</b> each ingredient with what its personality loves.</li>
-          <li><b>Plate</b> everything, including every last crumb, then <b>🔔 Serve</b>.</li>
-        </ol>
-      </div>
-      <div class="box">
-        <h2><span class="e">🧠</span> Personalities (the riddle answers)</h2>
-        <table id="pers"><tr><th></th><th>Type</th><th>❤️ Loves</th><th>💔 Hates</th><th>Start</th></tr></table>
-        <div class="riddle" style="margin-top:1mm">Clue words: <b>tune/opera</b>=🎵 · <b>soft/quiet/hushed</b>=🤫 · <b>giggle/witty</b>=😂 · <b>arms/squeeze</b>=🤗 · <b>gentle hand</b>=🤚 · <b>feathers/wiggling</b>=🪶</div>
-      </div>
-      <div class="box tip">
-        <h2><span class="e">🥺</span> Lonely crumbs</h2>
-        Every action (wash, chop, cook, treat, plate) makes <b>uncooked chopped pieces</b> left on the counter sadder:
-        <b>−0.5</b> each, or <b>−1</b> if a piece has no siblings left. Cooked pieces stay content. Each piece still on the counter at serve time costs <b>−3 love</b> (max −18). <b>Chop last, then plate or cook straight away.</b>
-      </div>
-    </div>
-
-    <div class="col">
-      <div class="box">
-        <h2><span class="e">🎭</span> Mood changes (0–10)</h2>
-        <table id="moods"></table>
-      </div>
-      <div class="box">
-        <h2><span class="e">🚰</span> Washing guide</h2>
-        <table>
-          <tr><td class="e">🚰</td><td><b>Rinse</b> (Splashy): veggies, fruit, herbs, seafood</td></tr>
-          <tr><td class="e">🪥</td><td><b>Brush</b> (Bristle): mushrooms 🍄 &amp; truffle. Rinsing makes them soggy!</td></tr>
-          <tr><td class="e">🥕</td><td><b>Either</b>: carrot, potato, radish, parsnip, turnip, ginger, sweet potato, beet</td></tr>
-          <tr><td class="e">🚫</td><td><b>Never wash</b>: bread, cheese, dairy, eggs, meat (the sink is horrified), sauces, spices, sweets, olives, banana, coconut, pickle</td></tr>
-        </table>
-      </div>
-      <div class="box">
-        <h2><span class="e">🔥</span> Kitchen crew &amp; usual favourites</h2>
-        <table id="tools"></table>
-        <div style="margin-top:1mm"><b>Never cook</b> (−5): <span id="nocook"></span></div>
-      </div>
-    </div>
-
-    <div class="col">
-      <div class="box">
-        <h2><span class="e">❤️</span> How love is scored</h2>
-        <table>
-          <tr><td>Avg ingredient mood × 5</td><td class="num pos">0 to +50</td></tr>
-          <tr><td>Recipe: 30, minus 14 per missing item, 5 per wrong prep, 7 per wrong cook</td><td class="num">−30 to +30</td></tr>
-          <tr><td>Crew mood (avg of tools used − 6) × 2.5</td><td class="num">−15 to +10</td></tr>
-          <tr><td>Best-friend pairs on plate (+4 each)</td><td class="num pos">up to +12</td></tr>
-          <tr><td>Feuding pairs (−6 each) / dirt (−8 each)</td><td class="num neg">−6 / −8</td></tr>
-          <tr><td>Guest wish granted / missed</td><td class="num">+12 / −12</td></tr>
-          <tr><td>Decorations (+2 each)</td><td class="num pos">up to +12</td></tr>
-        </table>
-        <div class="riddle">Coins = price × (0.4 + love/100) + 2 per ⭐. The plate's face previews love live.</div>
-      </div>
-      <div class="box">
-        <h2><span class="e">✨</span> Guest wishes</h2>
-        <div id="wishes"></div>
-      </div>
-      <div class="box">
-        <h2><span class="e">💞</span> Best friends <span class="soft" style="font-weight:400">&nbsp;&amp;&nbsp;</span><span class="e">😤</span> feuds</h2>
-        <div class="pairs" id="pairs"></div>
-      </div>
-      <div class="box">
-        <h2><span class="e">🗺️</span> Unlocks</h2>
-        <div id="unlocks"></div>
-        <div style="margin-top:.8mm"><b>Perk decor:</b> 🐈 Cat halves crumb penalty · 📻 Radio crew starts at 8 · 🏺 Cookie jar +3 tips · 📚 Shelf hints at loves</div>
-        <div style="margin-top:.8mm"><b>🧩 Daily Cookle:</b> 😍 in the dish · 🙂 right category · 😶 not in it. 6 tries.</div>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="sheet" id="sheet"></div>
 
 <script src="../js/data.js"></script>
 <script src="../js/faces.js"></script>
 <script>
-  const T = k => TREATS[k].e + ' ' + TREATS[k].name;
-  const pers = document.getElementById('pers');
-  Object.entries(PERS).forEach(([k, P]) => {
-    const ex = ING_LIST.filter(d => d.p === k).slice(0, 3).map(d => d.e).join('');
-    pers.insertAdjacentHTML('beforeend', `<tr><td><span class="pface">${faceSVG(8, k)}</span></td><td><b>${P.name}</b> <span class="e">${ex}</span></td><td class="e">${T(P.like)}</td><td class="e">${T(P.dislike)}</td><td class="num">${P.base}</td></tr>`);
-  });
+const LANG = (new URLSearchParams(location.search).get('lang') || 'en').toLowerCase() === 'de' ? 'de' : 'en';
 
-  const moods = [
-    ['Wash with the right tool', '+3', 'pos'], ['Treatment they love', '+3', 'pos'], ['Cooked their favourite way', '+3', 'pos'],
-    ['Neutral treatment / neutral cooking', '+1', 'pos'], ['Chop with a happy knife (crew ≥7)', '+0.5', 'pos'],
-    ['Wrong wash tool (rinse a mushroom)', '−1', 'neg'], ['Cooking/chopping while dirty', '−2', 'neg'],
-    ['Treatment they hate · feared cooking', '−3', 'neg'], ['Washing clean or cooked food', '−3', 'neg'], ['Cooking a no-cook food', '−5', 'neg'],
-    ['Start = personality base (muddy −2) · each treatment works once', '', ''],
-  ];
-  document.getElementById('moods').innerHTML = moods.map(([t, v, c]) => `<tr><td>${t}</td><td class="num ${c}">${v}</td></tr>`).join('');
+const I18N = {
+  en: {
+    title: ['Cookle', 'Cheat Sheet'], tagline: 'Everything has feelings. <b>Love decides deliciousness.</b> No timers, ever.',
+    stars: '❤️ Love ≥35 = ⭐ &nbsp;·&nbsp; ≥60 = ⭐⭐ &nbsp;·&nbsp; ≥80 = ⭐⭐⭐',
+    loopT: 'The loop', loop: [
+      'Read the <b>order card</b> + the guest\'s ✨ wish.',
+      'Buy ingredients from the <b>pantry</b> (coins). Unused whole items refund.',
+      '<b>Wash</b> anything muddy (dirty food is capped at mood 5).',
+      '<b>Chop</b> 🔪 and <b>cook</b> as the card says, using each food\'s favourite method when you can.',
+      '<b>Treat</b> each ingredient with what its personality loves.',
+      '<b>Plate</b> everything, including every last crumb, then <b>🔔 Serve</b>.'],
+    persT: 'Personalities (the riddle answers)', persH: ['Type', '❤️ Loves', '💔 Hates', 'Start'],
+    clues: 'Clue words: <b>tune/opera</b>=🎵 · <b>soft/quiet/hushed</b>=🤫 · <b>giggle/witty</b>=😂 · <b>arms/squeeze</b>=🤗 · <b>gentle hand</b>=🤚 · <b>feathers/wiggling</b>=🪶',
+    crumbsT: 'Lonely crumbs',
+    crumbs: 'Every action (wash, chop, cook, treat, plate) makes <b>uncooked chopped pieces</b> left on the counter sadder: <b>−0.5</b> each, or <b>−1</b> if a piece has no siblings left. Cooked pieces stay content. Each piece still on the counter at serve time costs <b>−3 love</b> (max −18). <b>Chop last, then plate or cook straight away.</b>',
+    moodsT: 'Mood changes (0–10)', moods: [
+      ['Wash with the right tool', '+3'], ['Treatment they love', '+3'], ['Cooked their favourite way', '+3'],
+      ['Neutral treatment / neutral cooking', '+1'], ['Chop with a happy knife (crew ≥7)', '+0.5'],
+      ['Wrong wash tool (rinse a mushroom)', '−1'], ['Cooking/chopping while dirty', '−2'],
+      ['Treatment they hate · feared cooking', '−3'], ['Washing clean or cooked food', '−3'], ['Cooking a no-cook food', '−5'],
+      ['Start = personality base (muddy −2) · each treatment works once', '']],
+    washT: 'Washing guide', wash: [
+      ['🚰', '<b>Rinse</b> (Splashy): veggies, fruit, herbs, seafood'],
+      ['🪥', '<b>Brush</b> (Bristle): mushrooms 🍄 &amp; truffle. Rinsing makes them soggy!'],
+      ['🥕', '<b>Either</b>: carrot, potato, radish, parsnip, turnip, ginger, sweet potato, beet'],
+      ['🚫', '<b>Never wash</b>: bread, cheese, dairy, eggs, meat (the sink is horrified), sauces, spices, sweets, olives, banana, coconut, pickle']],
+    crewT: 'Kitchen crew &amp; usual favourites', knife: '<b>Snippy</b>: chops into 2–4 happy pieces',
+    crew: { pan: 'bacon, eggs, potato, garlic, onion, butter, tofu', grill: 'meat 🍗, fish, bread (toast), corn, peppers, marshmallow',
+            oven: 'cheese 🧀, tomato, dough, nuts, apple, chocolate', pot: 'pasta &amp; noodles, rice, beans, broccoli, lobster', bowl: 'cream, matcha (eggs &amp; sugar for meringue)' },
+    feared: 'Feared: meat 🍲 pot · bread 🍲 pot · pasta 🔥 grill · fruit &amp; herbs 🍳 pan · nuts 🍲 pot',
+    nocook: '<b>Never cook</b> (−5):',
+    loveT: 'How love is scored', love: [
+      ['Avg ingredient mood × 5', '0 to +50', 'pos'], ['Recipe: 30, minus 14 per missing item, 5 per wrong prep, 7 per wrong cook', '−30 to +30', ''],
+      ['Crew mood (avg of tools used − 6) × 2.5', '−15 to +10', ''], ['Best-friend pairs on plate (+4 each)', 'up to +12', 'pos'],
+      ['Feuding pairs (−6 each) / dirt (−8 each)', '−6 / −8', 'neg'], ['Guest wish granted / missed', '+12 / −12', ''], ['Decorations (+2 each)', 'up to +12', 'pos']],
+    coins: 'Coins = price × (0.4 + love/100) + 2 per ⭐. The plate\'s face previews love live.',
+    wishT: 'Guest wishes', wishes: { cheese: 'Extra cheese (not the recipe one)', spicy: 'Add something spicy 🌶️', herby: 'Add an extra herb 🌿', nutty: 'Add nuts 🥜', fruity: 'Add fruit 🍓',
+      veggie: 'No meat or fish at all', noonion: 'No onion family (garlic, leek, chives…)', nutfree: 'No nuts (incl. peanut butter, pesto)',
+      blue: 'Every item mood ≥ 8', purist: 'Exactly the recipe, no extras', friends: 'At least one best-friend pair', crew: 'Used tools average ≥ 7', tidy: 'Zero crumbs left on counter' },
+    pairsT: ['Best friends', 'feuds'],
+    unlockT: 'Unlocks',
+    perks: '<b>Perk decor:</b> 🐈 Cat halves crumb penalty · 📻 Radio crew starts at 8 · 🏺 Cookie jar +3 tips · 📚 Shelf hints at loves',
+    daily: '<b>🧩 Daily Cookle:</b> 😍 in the dish · 🙂 right category · 😶 not in it. 6 tries.',
+    treat: { pat: 'Pat', joke: 'Joke', sing: 'Sing', whisper: 'Whisper', hug: 'Hug', tickle: 'Tickle' },
+    pers: null, ing: null, cook: null,
+  },
+  de: {
+    title: ['Cookle', 'Spickzettel'], tagline: 'Alles hat Gefühle. <b>Liebe entscheidet, wie lecker es wird.</b> Niemals Zeitdruck.',
+    stars: '❤️ Liebe ≥35 = ⭐ &nbsp;·&nbsp; ≥60 = ⭐⭐ &nbsp;·&nbsp; ≥80 = ⭐⭐⭐',
+    loopT: 'So läuft eine Runde', loop: [
+      '<b>Bestellkarte</b> + ✨ Wunsch des Gasts lesen.',
+      'Zutaten in der <b>Speisekammer</b> kaufen (Münzen). Ungenutzte ganze Zutaten gibt es zurück.',
+      'Alles Schmutzige <b>waschen</b> (schmutziges Essen bleibt bei Laune 5 stecken).',
+      '<b>Schneiden</b> 🔪 und <b>garen</b> wie auf der Karte, am besten auf die Lieblingsart der Zutat.',
+      'Jede Zutat so <b>verwöhnen</b>, wie ihre Persönlichkeit es liebt.',
+      'Alles <b>anrichten</b>, auch den letzten Krümel, dann <b>🔔 servieren</b>.'],
+    persT: 'Persönlichkeiten (die Rätsel-Lösungen)', persH: ['Typ', '❤️ Liebt', '💔 Hasst', 'Start'],
+    clues: 'Hinweiswörter: <b>Melodie/Oper</b>=🎵 · <b>leise/sanfte Worte</b>=🤫 · <b>Kichern/Witz</b>=😂 · <b>Arme/Drücken</b>=🤗 · <b>sanfte Hand</b>=🤚 · <b>Federn/Zappeln</b>=🪶',
+    crumbsT: 'Einsame Krümel',
+    crumbs: 'Jede Aktion (waschen, schneiden, garen, verwöhnen, anrichten) macht <b>ungegarte Stückchen</b> auf der Arbeitsfläche trauriger: je <b>−0,5</b>, oder <b>−1</b>, wenn keine Geschwister mehr da sind. Gegarte Stücke bleiben zufrieden. Jedes Stück, das beim Servieren noch herumliegt, kostet <b>−3 Liebe</b> (max. −18). <b>Zuletzt schneiden, dann sofort anrichten oder garen.</b>',
+    moodsT: 'Laune-Änderungen (0–10)', moods: [
+      ['Mit dem richtigen Werkzeug gewaschen', '+3'], ['Lieblings-Verwöhnung', '+3'], ['Auf die Lieblingsart gegart', '+3'],
+      ['Neutrale Verwöhnung / neutrales Garen', '+1'], ['Schneiden mit gut gelauntem Messer (≥7)', '+0,5'],
+      ['Falsch gewaschen (Pilz abgespült)', '−1'], ['Garen/Schneiden im schmutzigen Zustand', '−2'],
+      ['Gehasste Verwöhnung · gefürchtetes Garen', '−3'], ['Saubere oder gegarte Zutat waschen', '−3'], ['Etwas garen, das roh bleiben will', '−5'],
+      ['Start = Grundlaune (schmutzig −2) · jede Verwöhnung wirkt einmal', '']],
+    washT: 'Waschen', wash: [
+      ['🚰', '<b>Abspülen</b> (Splashy): Gemüse, Obst, Kräuter, Meeresfrüchte'],
+      ['🪥', '<b>Bürsten</b> (Bristle): Pilze 🍄 &amp; Trüffel. Wasser macht sie matschig!'],
+      ['🥕', '<b>Beides geht</b>: Karotte, Kartoffel, Radieschen, Pastinake, Rübe, Ingwer, Süßkartoffel, Rote Bete'],
+      ['🚫', '<b>Nie waschen</b>: Brot, Käse, Milchprodukte, Eier, Fleisch (das Spülbecken ist entsetzt), Soßen, Gewürze, Süßes, Oliven, Banane, Kokosnuss, Gurke (sauer)']],
+    crewT: 'Küchen-Crew &amp; typische Vorlieben', knife: '<b>Snippy</b>: schneidet in 2–4 fröhliche Stücke',
+    crew: { pan: 'Speck, Eier, Kartoffel, Knoblauch, Zwiebel, Butter, Tofu', grill: 'Fleisch 🍗, Fisch, Brot (Toast), Mais, Paprika, Marshmallow',
+            oven: 'Käse 🧀, Tomate, Teig, Nüsse, Apfel, Schokolade', pot: 'Pasta &amp; Nudeln, Reis, Bohnen, Brokkoli, Hummer', bowl: 'Sahne, Matcha (Eier &amp; Zucker für Baiser)' },
+    feared: 'Gefürchtet: Fleisch 🍲 Topf · Brot 🍲 Topf · Pasta 🔥 Grill · Obst &amp; Kräuter 🍳 Pfanne · Nüsse 🍲 Topf',
+    nocook: '<b>Niemals garen</b> (−5):',
+    loveT: 'So wird Liebe berechnet', love: [
+      ['Ø Laune der Zutaten × 5', '0 bis +50', 'pos'], ['Rezept: 30, minus 14 je fehlende Zutat, 5 je falsche Zubereitung, 7 je falsche Garart', '−30 bis +30', ''],
+      ['Crew-Laune (Ø benutzte Werkzeuge − 6) × 2,5', '−15 bis +10', ''], ['Beste Freunde auf dem Teller (je +4)', 'bis +12', 'pos'],
+      ['Streithähne (je −6) / Schmutz (je −8)', '−6 / −8', 'neg'], ['Wunsch erfüllt / verfehlt', '+12 / −12', ''], ['Deko (je +2)', 'bis +12', 'pos']],
+    coins: 'Münzen = Preis × (0,4 + Liebe/100) + 2 je ⭐. Das Teller-Gesicht zeigt die Liebe live.',
+    wishT: 'Wünsche der Gäste', wishes: { cheese: 'Extra Käse (nicht der aus dem Rezept)', spicy: 'Etwas Scharfes dazu 🌶️', herby: 'Ein zusätzliches Kraut 🌿', nutty: 'Nüsse dazu 🥜', fruity: 'Obst dazu 🍓',
+      veggie: 'Kein Fleisch, kein Fisch', noonion: 'Nichts aus der Zwiebelfamilie (Knoblauch, Lauch, Schnittlauch…)', nutfree: 'Keine Nüsse (auch Erdnussbutter, Pesto)',
+      blue: 'Jede Zutat Laune ≥ 8', purist: 'Genau das Rezept, nichts extra', friends: 'Mindestens ein Paar beste Freunde', crew: 'Benutzte Werkzeuge Ø ≥ 7', tidy: 'Kein Krümel auf der Arbeitsfläche' },
+    pairsT: ['Beste Freunde', 'Streithähne'],
+    unlockT: 'Freischalten',
+    perks: '<b>Deko mit Extra:</b> 🐈 Katze halbiert Krümel-Strafe · 📻 Radio: Crew startet mit 8 · 🏺 Keksdose +3 Trinkgeld · 📚 Regal verrät Vorlieben',
+    daily: '<b>🧩 Daily Cookle:</b> 😍 im Gericht · 🙂 richtige Kategorie · 😶 nicht drin. 6 Versuche.',
+    treat: { pat: 'Streicheln', joke: 'Witz', sing: 'Singen', whisper: 'Flüstern', hug: 'Umarmen', tickle: 'Kitzeln' },
+    pers: { ch: 'Fröhlich', sh: 'Schüchtern', gr: 'Grummelig', dr: 'Dramatisch', sl: 'Schläfrig', gi: 'Kicherig', fa: 'Vornehm', an: 'Ängstlich', sa: 'Frech', cu: 'Kuschelig', ph: 'Philosoph', ad: 'Abenteuerlustig' },
+    cook: { fried: 'gebraten', grilled: 'gegrillt', baked: 'gebacken', boiled: 'gekocht', whipped: 'geschlagen' },
+    ing: { tomato: 'Tomate', basil: 'Basilikum', mozzarella: 'Mozzarella', bread: 'Brot', butter: 'Butter', peanutbutter: 'Erdnussbutter', jam: 'Erdbeermarmelade',
+      strawberry: 'Erdbeere', cream: 'Sahne', apple: 'Apfel', cinnamon: 'Zimt', banana: 'Banane', chocolate: 'Schokolade', garlic: 'Knoblauch', onion: 'Zwiebel',
+      bacon: 'Speck', egg: 'Ei', lemon: 'Zitrone', salmon: 'Lachs', potato: 'Kartoffel', leek: 'Lauch', pineapple: 'Ananas', anchovy: 'Sardelle', icecream: 'Eiscreme',
+      ketchup: 'Ketchup', truffle: 'Trüffel', watermelon: 'Wassermelone', softserve: 'Softeis', oyster: 'Auster', caviar: 'Kaviar', candy: 'Bonbon',
+      lollipop: 'Lutscher', sprinkles: 'Streusel', gummybear: 'Gummibärchen' },
+  },
+};
+const L = I18N[LANG];
+document.documentElement.lang = LANG;
+document.title = L.title.join(' ');
+if (LANG === 'de') document.documentElement.style.setProperty('--fs', '7.05pt');
 
-  const toolRows = [
-    ['pan', 'bacon, eggs, potato, garlic, onion, butter, tofu'],
-    ['grill', 'meat 🍗, fish, bread (toast), corn, peppers, marshmallow'],
-    ['oven', 'cheese 🧀, tomato, dough, nuts, apple, chocolate'],
-    ['pot', 'pasta & noodles, rice, beans, broccoli, lobster'],
-    ['bowl', 'cream, matcha (eggs & sugar for meringue)'],
-  ];
-  document.getElementById('tools').innerHTML =
-    `<tr><td class="e">🔪</td><td><b>Snippy</b>: chops into 2–4 happy pieces</td><td class="e">🥪</td></tr>` +
-    toolRows.map(([t, likes]) => { const X = TOOLS[t]; return `<tr><td class="e">${X.e}</td><td><b>${X.name}</b> (${COOK[X.m].label}): ${likes}</td><td class="e" title="Unlocks with ${REST[X.rest].name}">${REST[X.rest].e}</td></tr>`; }).join('') +
-    `<tr><td></td><td colspan="2" class="riddle">Feared: meat 🍲 pot · bread 🍲 pot · pasta 🔥 grill · fruit &amp; herbs 🍳 pan · nuts 🍲 pot</td></tr>`;
-  document.getElementById('nocook').innerHTML = ING_LIST.filter(d => d.nc).map(d => `<span class="tag"><span class="e">${d.e}</span> ${d.name}</span>`).join('');
+const ingName = id => (L.ing && L.ing[id]) || ING[id].name;
+const persName = k => (L.pers && L.pers[k]) || PERS[k].name;
+const cookName = m => (L.cook && L.cook[m]) || COOK[m].label;
+const T = k => TREATS[k].e + ' ' + L.treat[k];
+const box = (icon, title, body, cls = '') => `<div class="box ${cls}"><h2><span class="e">${icon}</span> ${title}</h2>${body}</div>`;
 
-  const wishText = { cheese: 'Extra cheese (not the recipe one)', spicy: 'Add something spicy 🌶️', herby: 'Add an extra herb 🌿', nutty: 'Add nuts 🥜', fruity: 'Add fruit 🍓',
-    veggie: 'No meat or fish at all', noonion: 'No onion family (garlic, leek, chives…)', nutfree: 'No nuts (incl. peanut butter, pesto)',
-    blue: 'Every item mood ≥ 8', purist: 'Exactly the recipe, no extras', friends: 'At least one best-friend pair', crew: 'Used tools average ≥ 7', tidy: 'Zero crumbs left on counter' };
-  document.getElementById('wishes').innerHTML = QUIRKS.map(q => `<span class="tag">${wishText[q.id]}</span>`).join('');
+const persRows = Object.entries(PERS).map(([k, P]) => {
+  const ex = ING_LIST.filter(d => d.p === k).slice(0, 3).map(d => d.e).join('');
+  return `<tr><td><span class="pface">${faceSVG(8, k)}</span></td><td><b>${persName(k)}</b> <span class="e">${ex}</span></td><td class="e">${T(P.like)}</td><td class="e">${T(P.dislike)}</td><td class="num">${P.base}</td></tr>`;
+}).join('');
 
-  const nm = id => ING[id] ? `<span class="e">${ING[id].e}</span>${ING[id].name}` : id;
-  const fr = FRIENDS.filter(([a, b]) => ING[a] && ING[b]).slice(0, 12).map(([a, b]) => `<div>💞 ${nm(a)} + ${nm(b)}</div>`);
-  const fe = FEUDS.filter(([a, b]) => ING[a] && ING[b]).slice(0, 4).map(([a, b]) => `<div>😤 ${nm(a)} + ${nm(b)}</div>`);
-  document.getElementById('pairs').innerHTML = fr.concat(fe).join('');
+const moodRows = L.moods.map(([t, v]) => `<tr><td>${t}</td><td class="num ${v.startsWith('+') ? 'pos' : v ? 'neg' : ''}">${v}</td></tr>`).join('');
 
-  document.getElementById('unlocks').innerHTML =
-    RESTAURANTS.map(r => `<span class="tag"><span class="e">${r.e}</span> ${r.name} <b>${r.stars}⭐</b></span>`).join('') + '<br>' +
-    Object.values(TREATS).map(t => `<span class="tag"><span class="e">${t.e}</span> ${t.name} <b>${t.stars}⭐</b></span>`).join('');
+const crewRows = `<tr><td class="e">🔪</td><td>${L.knife}</td><td class="e">🥪</td></tr>` +
+  ['pan', 'grill', 'oven', 'pot', 'bowl'].map(t => { const X = TOOLS[t]; return `<tr><td class="e">${X.e}</td><td><b>${X.name}</b> (${cookName(X.m)}): ${L.crew[t]}</td><td class="e">${REST[X.rest].e}</td></tr>`; }).join('') +
+  `<tr><td></td><td colspan="2" class="riddle">${L.feared}</td></tr>`;
+const nocook = ING_LIST.filter(d => d.nc).map(d => `<span class="tag"><span class="e">${d.e}</span> ${ingName(d.id)}</span>`).join('');
+
+const nm = id => `<span class="e">${ING[id].e}</span>${ingName(id)}`;
+const pairs = FRIENDS.filter(([a, b]) => ING[a] && ING[b]).slice(0, 12).map(([a, b]) => `<div>💞 ${nm(a)} + ${nm(b)}</div>`)
+  .concat(FEUDS.filter(([a, b]) => ING[a] && ING[b]).slice(0, 4).map(([a, b]) => `<div>😤 ${nm(a)} + ${nm(b)}</div>`)).join('');
+
+const unlocks = RESTAURANTS.map(r => `<span class="tag"><span class="e">${r.e}</span> ${r.name} <b>${r.stars}⭐</b></span>`).join('') + '<br>' +
+  Object.keys(TREATS).map(k => `<span class="tag"><span class="e">${TREATS[k].e}</span> ${L.treat[k]} <b>${TREATS[k].stars}⭐</b></span>`).join('');
+
+document.getElementById('sheet').innerHTML = `
+  <header><h1>${L.title[0]} <span>${L.title[1]}</span></h1><p>${L.tagline}</p><div class="stars">${L.stars}</div></header>
+  <div class="cols">
+    <div class="col">
+      ${box('👩‍🍳', L.loopT, `<ol>${L.loop.map(x => `<li>${x}</li>`).join('')}</ol>`)}
+      ${box('🧠', L.persT, `<table><tr><th></th>${L.persH.map(h => `<th>${h}</th>`).join('')}</tr>${persRows}</table><div class="riddle" style="margin-top:1mm">${L.clues}</div>`)}
+      ${box('🥺', L.crumbsT, L.crumbs, 'tip')}
+    </div>
+    <div class="col">
+      ${box('🎭', L.moodsT, `<table>${moodRows}</table>`)}
+      ${box('🚰', L.washT, `<table>${L.wash.map(([e, t]) => `<tr><td class="e">${e}</td><td>${t}</td></tr>`).join('')}</table>`)}
+      ${box('🔥', L.crewT, `<table>${crewRows}</table><div style="margin-top:1mm">${L.nocook} ${nocook}</div>`)}
+    </div>
+    <div class="col">
+      ${box('❤️', L.loveT, `<table>${L.love.map(([t, v, c]) => `<tr><td>${t}</td><td class="num ${c}">${v}</td></tr>`).join('')}</table><div class="riddle">${L.coins}</div>`)}
+      ${box('✨', L.wishT, QUIRKS.map(q => `<span class="tag">${L.wishes[q.id]}</span>`).join(''))}
+      ${box('💞', `${L.pairsT[0]} <span class="soft">&amp;</span> <span class="e">😤</span> ${L.pairsT[1]}`, `<div class="pairs">${pairs}</div>`)}
+      ${box('🗺️', L.unlockT, `${unlocks}<div style="margin-top:.8mm">${L.perks}</div><div style="margin-top:.8mm">${L.daily}</div>`)}
+    </div>
+  </div>`;
 </script>
 </body>
 </html>
